@@ -4,7 +4,7 @@ Summary:        GNU Emacs text editor
 Name:           emacs
 Epoch:          1
 Version:        24.3
-Release:        22%{?dist}
+Release:        23%{?dist}
 License:        GPLv3+
 URL:            http://www.gnu.org/software/emacs/
 Group:          Applications/Editors
@@ -520,6 +520,9 @@ update-desktop-database &> /dev/null || :
 %dir %{_datadir}/emacs/site-lisp/site-start.d
 
 %changelog
+* Fri Nov 01 2019 Tomas Pelka <tpelka@redhat.com> - 1:24.3-23
+- Resolves: #1765208 rebuild against new IM
+
 * Tue Sep 11 2018 Jan Synáček <jsynacek@redhat.com> - 1:24.3-22
 - refix: TLS certificate warnings should be hard errors (#1403643)
 
