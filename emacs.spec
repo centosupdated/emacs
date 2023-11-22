@@ -5,7 +5,7 @@ Summary:       GNU Emacs text editor
 Name:          emacs
 Epoch:         1
 Version:       29.1
-Release:       2%{?dist}
+Release:       3%{?dist}
 License:       GPL-3.0-or-later AND CC0-1.0
 URL:           http://www.gnu.org/software/emacs/
 Source0:       https://ftp.gnu.org/gnu/emacs/emacs-%{version}.tar.xz
@@ -538,7 +538,7 @@ desktop-file-validate %{buildroot}/%{_datadir}/applications/*.desktop
 %{_includedir}/emacs-module.h
 
 %changelog
-* Fri Apr 14 2023 Peter Oliver <rpm@mavit.org.uk> - 1:28.2-5
+* Sun Sep 24 2023 Peter Oliver <rpm@mavit.org.uk> - 1:29.1-3
 - Eliminate "file listed twice" warings during RPM build.
 
 * Sun Aug  6 2023 Peter Oliver <rpm@mavit.org.uk> - 1:29.1-2
