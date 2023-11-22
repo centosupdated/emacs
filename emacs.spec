@@ -5,7 +5,7 @@ Summary:       GNU Emacs text editor
 Name:          emacs
 Epoch:         1
 Version:       29.1
-Release:       3%{?dist}
+Release:       3%{?dist}.1
 License:       GPL-3.0-or-later AND CC0-1.0
 URL:           http://www.gnu.org/software/emacs/
 Source0:       https://ftp.gnu.org/gnu/emacs/emacs-%{version}.tar.xz
@@ -74,7 +74,7 @@ BuildRequires: libsqlite3x-devel
 BuildRequires: libwebp-devel
 
 BuildRequires: gtk3-devel
-BuildRequires: webkit2gtk4.1-devel
+BuildRequires: webkit2gtk3-devel
 
 BuildRequires: gnupg2
 
@@ -538,6 +538,9 @@ desktop-file-validate %{buildroot}/%{_datadir}/applications/*.desktop
 %{_includedir}/emacs-module.h
 
 %changelog
+* Tue Nov 21 2023 Michel Lind <salimma@centosproject.org> - 1:29.1-3.1
+- Revert back to webkit2gtk3 for hs.el9
+
 * Sun Sep 24 2023 Peter Oliver <rpm@mavit.org.uk> - 1:29.1-3
 - Eliminate "file listed twice" warings during RPM build.
 
