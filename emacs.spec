@@ -4,8 +4,8 @@
 Summary:       GNU Emacs text editor
 Name:          emacs
 Epoch:         1
-Version:       29.1
-Release:       3%{?dist}.1
+Version:       29.3
+Release:       1%{?dist}
 License:       GPL-3.0-or-later AND CC0-1.0
 URL:           http://www.gnu.org/software/emacs/
 Source0:       https://ftp.gnu.org/gnu/emacs/emacs-%{version}.tar.xz
@@ -24,7 +24,6 @@ Patch2:        emacs-system-crypto-policies.patch
 # causes a dependency on pkgconfig(systemd)
 # => remove it if we stop using this patch
 Patch3:        emacs-libdir-vs-systemd.patch
-Patch5:        0001-configure-Remove-obsolete-check-for-b-i486-linuxaout.patch
 
 BuildRequires: gcc
 BuildRequires: atk-devel
@@ -538,6 +537,12 @@ desktop-file-validate %{buildroot}/%{_datadir}/applications/*.desktop
 %{_includedir}/emacs-module.h
 
 %changelog
+* Mon Mar 25 2024 Dan Čermák <dan.cermak@cgc-instruments.com> - 1:29.3-1
+- New upstream release 29.3, fixes rhbz#2271287
+
+* Mon Jan 22 2024 Peter Oliver <rpm@mavit.org.uk> - 1:29.2-2
+- Update to version 29.2.
+
 * Tue Nov 21 2023 Michel Lind <salimma@centosproject.org> - 1:29.1-3.1
 - Revert back to webkit2gtk3 for hs.el9
 
