@@ -4,14 +4,14 @@
 Summary:       GNU Emacs text editor
 Name:          emacs
 Epoch:         1
-Version:       29.3
+Version:       29.4
 Release:       1.1%{?dist}
 License:       GPL-3.0-or-later AND CC0-1.0
 URL:           http://www.gnu.org/software/emacs/
 Source0:       https://ftp.gnu.org/gnu/emacs/emacs-%{version}.tar.xz
 Source1:       https://ftp.gnu.org/gnu/emacs/emacs-%{version}.tar.xz.sig
-# Emacs 29+ sign key
 Source2:       https://keys.openpgp.org/vks/v1/by-fingerprint/17E90D521672C04631B1183EE78DAE0F3115E06B
+Source3:       https://keys.openpgp.org/vks/v1/by-fingerprint/CEA1DE21AB108493CC9C65742E82323B8F4353EE
 Source4:       dotemacs.el
 Source5:       site-start.el
 Source6:       default.el
@@ -209,7 +209,9 @@ Summary: Development header files for Emacs
 Development header files for Emacs.
 
 %prep
-%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
+cat '%{SOURCE2}' '%{SOURCE3}' > keyring
+%{gpgverify} --keyring=keyring --signature='%{SOURCE1}' --data='%{SOURCE0}'
+rm keyring
 %autosetup -p1
 
 autoconf
@@ -537,6 +539,9 @@ desktop-file-validate %{buildroot}/%{_datadir}/applications/*.desktop
 %{_includedir}/emacs-module.h
 
 %changelog
+* Mon Jun 24 2024 Michel Lind <salimma@centosproject.org> - 1:29.4-1.1
+- Update to version 29.4, fixing CVE-2024-39331
+
 * Sat Mar 30 2024 Michel Lind <salimma@centosproject.org> - 1:29.3-1.1
 - Rebuild for Hyperscale
 
