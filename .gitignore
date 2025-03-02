@@ -1,5 +1,6 @@
+/bodhi.template.last
+/emacs-*.src.rpm
 /emacs-23.3a.tar.bz2
-/php-mode.el
 /emacs-24.0.92.tar.gz
 /emacs-24.0.93.tar.gz
 /emacs-24.0.94.tar.gz
@@ -35,9 +36,13 @@
 /emacs-28.2.tar.xz.sig
 /emacs-29.1.tar.xz
 /emacs-29.1.tar.xz.sig
-/emacs-29.2.tar.xz
-/emacs-29.2.tar.xz.sig
 /emacs-29.3.tar.xz
 /emacs-29.3.tar.xz.sig
 /emacs-29.4.tar.xz
 /emacs-29.4.tar.xz.sig
+/emacs-30.0.91.tar.xz
+/emacs-30.0.91.tar.xz.sig
+/php-mode.el
+/results_emacs/
+/emacs-30.1.tar.xz
+/emacs-30.1.tar.xz.sig
